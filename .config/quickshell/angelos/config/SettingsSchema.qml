@@ -46,7 +46,7 @@ JsonAdapter {
         property bool taskLabels: false
         property int taskMinWidth: 40       // task buttons with titles, in art pixels
         property int taskMaxWidth: 90
-        property string workspaceStyle: "hearts" // hearts | icons | both
+        property string workspaceStyle: "icons" // hearts | icons | both
         property int workspaceIcons: 3      // max app icons per workspace
         property bool allWindows: false     // taskbar: every window, not only current workspace
         property bool showMedia: true
@@ -69,7 +69,7 @@ JsonAdapter {
         property bool avatarPixel: false    // the avatar drawn in big pixels, like the rest of angelOS
         property string userName: ""        // the name under / next to it; "" = the login name
         property string logoStyle: "classic" // wordmark: classic | angel | windose (NGO, pill O) | hell (gothic, drips) | chrome (Y2K)
-        property string logoEmblem: "heart" // emblem: heart (winged, halo) | pill | star | cd | kitty
+        property string logoEmblem: "star" // emblem: heart (winged, halo) | pill | star | cd | kitty
         property bool logoFastfetch: true   // fastfetch draws the chosen emblem (~/.config/fastfetch/logo.txt)
         // fastfetch's style (scripts/fastfetch_style.py, FastfetchLogo.styles): compact | angel |
         // helper | receipt | stream | window | mini, or "own"
@@ -168,7 +168,7 @@ JsonAdapter {
         property bool phrases: true
         property string switchFx: "soft"    // services/WorkspaceAnim.styles: soft | dash | spring | snap | zoom | card | wipe | fade | dissolve | realm | glitch | crt | instant
         property string heartAnim: "smart"  // hearts/icons indicator: smart | collide | ender | hop | worm | pixel | beat | sparkle | drop | glitch | slide | off
-        property string sprite: "heart"     // the desk sprite on the bar/strip/popup: heart | star | cd
+        property string sprite: "star"      // the desk sprite on the bar/strip/popup: heart | star | cd
         property real heartSpeed: 1.0       // × speed of the indicator animation (2 = twice as fast)
         property real switchSpeed: 1.0      // × speed of the switch animation: niri's slide (cfg/animation.kdl) and angelOS's captured ones
         property var names: ({})            // "DP-1:1" -> "работа"
@@ -373,8 +373,8 @@ JsonAdapter {
         property int idleMinutes: 0         // 0 = never lock automatically
         property bool onSleep: true         // lock before suspend/hibernate (logind), so waking up shows the lock
         property bool pixelate: true
-        property bool hearts: true          // floating pixel hearts
-        property bool reactions: true       // hearts on typing, a broken heart on a mistake, a burst on unlock
+        property bool hearts: false         // floating pixel hearts
+        property bool reactions: false      // hearts on typing, a broken heart on a mistake, a burst on unlock
         property bool indicators: true      // Caps Lock, layout, battery, time locked, missed notifications
         property bool logo: true            // the angelOS logo above the clock
         property bool stream: false         // NGO stream overlay: LIVE badge, viewers, cute chat
@@ -382,15 +382,15 @@ JsonAdapter {
         property string style: "ngo"        // ngo (the NGO stream) | heaven (a game's login screen at heaven's gate)
         property string passwordOn: "main"  // main (Settings → Monitor → Main screen; keys typed on any screen reach it) | focus (where niri's focus is)
         property real size: 1.5             // the login window: ×1 … ×2, kept to whole screen pixels
-        property string unlockFx: "auto"    // auto (the look's own) | heart | pixels | crt | gate | glitch | none
+        property string unlockFx: "pixels"  // auto (the look's own) | heart | pixels | crt | gate | glitch | none
         property bool replay: true          // the stream shows a random video, blurred beyond reading…
         property int replayDelay: 30        // …after this many seconds locked
         property string replayDir: ""       // "" = ~/Videos
-        property bool streamCam: true       // NGO: the angel in a webcam window (sleeps, peeks, cries, cheers)
+        property bool streamCam: false      // NGO: the angel in a webcam window (sleeps, peeks, cries, cheers)
         property bool streamMeters: true    // NGO: followers / stress / affection / darkness, from the real machine
         property bool streamAlerts: true    // NGO: polls in the chat, donations, raids, followers, milestones
         property bool highlights: true      // NGO: mistakes become clips, the unlock shows the stream's highlights
-        property bool heavenAngel: true     // heaven: the angel by the gate
+        property bool heavenAngel: false    // heaven: the angel by the gate
         property bool wish: true            // heaven: the unlock is a prayer (gacha: 3★/4★/5★, pity)
         property bool dailyReward: true     // heaven: the daily login reward calendar
         property bool notices: true         // heaven: the notice board (updates, notifications, music…)
@@ -403,7 +403,7 @@ JsonAdapter {
     property JsonObject idle: JsonObject {
         property int minutes: 0             // start the idle screen after N idle minutes; 0 = by hand only
         property string text: ""            // "" = angelOS ASCII art
-        property string effect: "random"    // random | decrypt | rain | beams | wave | typewriter | hearts | glitch
+        property string effect: "decrypt"   // random | decrypt | rain | beams | wave | typewriter | hearts | glitch
         property string colors: "accent"    // accent | mono | rainbow
         property bool clock: true
         property bool allScreens: true
@@ -413,7 +413,7 @@ JsonAdapter {
         property bool aodMusic: true
         property bool aodNotifications: true
         property bool aodDevices: true
-        property bool aodAngel: true
+        property bool aodAngel: false
         // services/Awake: no idle screen, lock, screens off or sleep while…
         property bool awakeStream: true     // …stream mode is on
         property bool awakeFullscreen: true // …a window fills a whole screen (video, game)
@@ -430,7 +430,7 @@ JsonAdapter {
 
     // the flip phone (services/PhoneLine; Settings → Taskbar → Sidebar)
     property JsonObject phone: JsonObject {
-        property bool calls: true           // the angel (or the demon) calls now and then, and texts
+        property bool calls: false          // the angel (or the demon) calls now and then, and texts
         property bool timerCalls: true      // a timer's end rings the phone too
         property bool keyTones: true        // the keys beep (quieter on stream)
         property string ringtone: ""        // the composer's tune for her calls; "" = hers (PhoneScripts.tunes)
@@ -565,7 +565,7 @@ JsonAdapter {
         property int criticalAt: 5
         property string criticalAction: "suspend" // at criticalAt, after a minute's warning: suspend | hibernate | poweroff | nothing
         property bool plugSound: true       // the charger in / out: the USB in / out sounds (Golden Gate: its own "power")
-        property bool angel: true           // the angel (the demon) notices the battery: tired, sleepy, glad of the charger
+        property bool angel: false          // the angel (the demon) notices the battery: tired, sleepy, glad of the charger
         property string eco: "auto"         // the eco mode (Motion "off" + no blur + niri's animations off, no cava spectrum, Settings not kept built): auto | on | off
         property int ecoAt: 30              // auto: on battery at or below this; 100 = whenever on battery
         property bool ecoWithSaver: true    // auto: also while the power profile is "power-saver"
@@ -604,7 +604,7 @@ JsonAdapter {
         property int lowAt: 20
         property int veryLowAt: 10
         property bool fullAlert: false      // …and when one is charged
-        property bool angel: true           // the angel (the demon) notices a device running low
+        property bool angel: false          // the angel (the demon) notices a device running low
         property bool upower: true          // source: UPower (Bluetooth, Logitech, gamepads)
         property bool vendor: true          // source: the makers' own HID reports (scripts/peripherals.py: LAMZU)
         property bool headset: true         // source: headsetcontrol, where installed (USB headsets)
@@ -638,7 +638,7 @@ JsonAdapter {
     }
 
     property JsonObject y2k: JsonObject {
-        property bool helper: true          // the pixel angel in a screen corner
+        property bool helper: false         // the pixel angel in a screen corner
         property string helperScreen: ""   // "" = the main screen (Shell.primaryScreen), "focus" = where the focus is
         property string helperTips: "rare" // off | rare | often
         property bool nod: true             // the angel nods to the music's beat (services/Bass)
@@ -718,7 +718,7 @@ JsonAdapter {
         property int dailyLimit: 0          // minutes a day; 0 = no limit
         property bool limitWarn: true       // at the limit: the angel says so (and again after "15 more minutes")
         property bool breaks: true          // the reminders at all
-        property string via: "angel"        // angel (a notification when she's not around) | notify
+        property string via: "notify"       // angel (a notification when she's not around) | notify
         property bool eyes: true            // look into the distance (20-20-20)
         property int eyesEvery: 20          // minutes of use
         property bool move: true            // get up and stretch
@@ -736,7 +736,7 @@ JsonAdapter {
     // the game: angelOS is a story played over the real desktop (services/Story, story/).
     // The player's save is its own file (~/.config/angelos/save.json), not here.
     property JsonObject game: JsonObject {
-        property bool enabled: true         // false: plain dotfiles — no angel, demon, novel or hell (installer ANGELOS_GAME=0, the setup wizard, `angelos game off`)
+        property bool enabled: false        // false: plain dotfiles — no angel, demon, novel or hell (installer ANGELOS_GAME=0, the setup wizard, `angelos game off`)
         property bool diaryTab: true        // the diary's bookmark on a screen edge (modules/diary/DiaryTab), once its key is had
         property string diaryEdge: "left"   // left | right | top | bottom — where the bookmark sits (dragged there)
         property real diaryOffset: 0.35     // its place along that edge, 0..1
